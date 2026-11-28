@@ -1,0 +1,71 @@
+{
+ "as_of": "2026-11-27",
+ "facts_hash": "379bb2c007b77ed94ed5aed45a6b859318158314bbf64335c6073a42ea3a3825",
+ "generated": "2026-11-28T14:56:32Z",
+ "note": {
+  "headline": "{TSLA.move_1d} to lead the group as {count.up}",
+  "headline_claims": [
+   {
+    "type": "leader",
+    "ids": [
+     "TSLA"
+    ]
+   },
+   {
+    "type": "all_up",
+    "ids": [
+     "AAPL",
+     "MSFT",
+     "GOOGL",
+     "AMZN",
+     "NVDA",
+     "META",
+     "TSLA"
+    ]
+   }
+  ],
+  "bullets": [
+   {
+    "text": "{group.move_1d}, {group.gap_to_spy_1d}.",
+    "claims": [
+     {
+      "type": "group_beat_spy",
+      "ids": [
+       "AAPL",
+       "MSFT",
+       "GOOGL",
+       "AMZN",
+       "NVDA",
+       "META",
+       "TSLA"
+      ]
+     }
+    ]
+   },
+   {
+    "text": "{AMZN.move_1d}, leaving it {AMZN.change_ytd}. {META.move_1d}, leaving it {META.change_ytd}.",
+    "claims": []
+   },
+   {
+    "text": "{MSFT.move_1d}, the weakest result in the group, leaving it {MSFT.change_ytd}.",
+    "claims": [
+     {
+      "type": "laggard",
+      "ids": [
+       "MSFT"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "model": "claude-opus-5-5",
+  "prompt_version": "4",
+  "effort": "medium",
+  "request_id": "req_011ChVXAocqnvFrxBmp5QMKx",
+  "input_tokens": 3230,
+  "output_tokens": 863,
+  "stop_reason": "end_turn"
+ }
+}
