@@ -44,7 +44,10 @@ DOWN_CLAIMS = {"only_down", "all_down", "most_down"}
 NEEDS_TAG = {
     "leader": ({"best", "top", "led", "leading", "leader", "strongest", "highest"}, {"leader"}),
     "laggard": ({"worst", "bottom", "lagged", "lagging", "laggard", "weakest", "lowest"}, {"laggard"}),
-    "biggest": ({"biggest", "largest", "smallest"}, {"biggest_mover"}),
+    "biggest": ({"biggest", "largest"}, {"biggest_mover"}),
+    # "Smallest" is not a biggest-mover word (found on the first live run). It is the laggard on a
+    # day all seven rose and the leader on a day all seven fell; see SMALLEST_FITS.
+    "smallest": ({"smallest", "least", "slimmest", "narrowest"}, {"laggard", "leader"}),
     "all": ({"all", "every"}, {"all_up", "all_down"}),
     "most": ({"most", "majority"}, {"most_up", "most_down"}),
     "only": ({"only", "alone"}, {"only_up", "only_down"}),
@@ -110,7 +113,17 @@ OTHER_SUBJECTS = re.compile(r"\b(?:group|rest|others|index|market|fund|sector|pe
 OBJECT_OF = re.compile(r"\b(?:in|of|among|across|within|from|for|than|with|to|on)\s+(?:the\s+)?(?:\w+\s+)?$",
                        re.IGNORECASE)
 # The categories whose trigger words are about particular stocks.
-STOCK_TRIGGERS = ("leader", "laggard", "biggest", "only")
+STOCK_TRIGGERS = ("leader", "laggard", "biggest", "smallest", "only")
+
+
+def _smallest_fits(c):
+    """The tag that can show "smallest" on this day: on a mixed day the smallest gain, the smallest
+    loss and the smallest move are different stocks, and no claim type says which, so none can."""
+    if c["all_up"]:
+        return {"laggard"}
+    if c["all_down"]:
+        return {"leader"}
+    return set()
 
 
 def _claim_holds(claim, c):
@@ -173,13 +186,13 @@ def _unnamed_claims(text, claims):
                    for t in (cl.get("ids") or []) if t not in named})
 
 
-def _misattributed_claims(text, claims):
+def _misattributed_claims(text, claims, c):
     """A trigger word ("led", "worst", "only") is about the company named just before it in the
     sentence, and that company must be one its tag covers. Otherwise a true "leader: AAPL" tag
     could vouch for "Microsoft led the group, while {AAPL.move_1d}"."""
     covered = {}
     for name in STOCK_TRIGGERS:
-        needs = NEEDS_TAG[name][1]
+        needs = _smallest_fits(c) if name == "smallest" else NEEDS_TAG[name][1]
         covered[name] = {t for cl in claims if cl.get("type") in needs for t in (cl.get("ids") or [])}
     found = []
     for sentence in re.split(r"(?<=[.!?;])\s+", text):
@@ -215,11 +228,11 @@ def _unanchored_changes(text):
     return found
 
 
-def _check_text(label, text, claims, problems):
+def _check_text(label, text, claims, problems, c):
     unnamed = _unnamed_claims(text, claims)
     if unnamed:
         problems.append(f"{label}: a claim names a stock the text doesn't mention: {unnamed}")
-    misattributed = _misattributed_claims(text, claims)
+    misattributed = _misattributed_claims(text, claims, c)
     if misattributed:
         problems.append(f"{label}: {misattributed} names a stock outside its tagged claim")
     if re.search(r"[\w$%]\{|\}[\w$%]", text):
@@ -245,6 +258,9 @@ def _check_text(label, text, claims, problems):
         hit = sorted(words & triggers)
         if hit and not tagged & needs:
             problems.append(f"{label}: {hit} needs a tagged {name} claim")
+        elif hit and name == "smallest" and not tagged & _smallest_fits(c):
+            problems.append(f"{label}: {hit} only fits a day all seven moved the same way, tagged "
+                            "laggard when all rose or leader when all fell")
     unknown = _unknown_names(own)
     if unknown:
         problems.append(f"{label}: unknown names {unknown}")
@@ -284,7 +300,7 @@ def check(note, facts):
             problems.append(f"headline: unknown claim type {claim.get('type')!r}")
         elif not _claim_holds(claim, facts["claims"]):
             problems.append(f"headline: claim {claim} is false")
-    _check_text("headline", note["headline"], headline_claims, problems)
+    _check_text("headline", note["headline"], headline_claims, problems, facts["claims"])
     if len(shown["headline"]) > HEADLINE_MAX:
         problems.append(f"headline: {len(shown['headline'])} characters (max {HEADLINE_MAX})")
     for i, (b, text) in enumerate(zip(bullets, shown["bullets"]), 1):
@@ -294,7 +310,7 @@ def check(note, facts):
                 problems.append(f"bullet {i}: unknown claim type {claim.get('type')!r}")
             elif not _claim_holds(claim, facts["claims"]):
                 problems.append(f"bullet {i}: claim {claim} is false")
-        _check_text(f"bullet {i}", b["text"], claims, problems)
+        _check_text(f"bullet {i}", b["text"], claims, problems, facts["claims"])
         if not placeholders(b["text"]):
             problems.append(f"bullet {i}: has no figures from the fact sheet")
         if len(text) > BULLET_MAX:

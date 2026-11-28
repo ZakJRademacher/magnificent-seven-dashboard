@@ -46,6 +46,7 @@ The `data` branch holds the pipeline's memory, separate from code history:
 | `runs.jsonl` | One line per run: status, data as of, new days, every check, error |
 | `events.jsonl` | Every accepted dividend, split, correction and operator decision |
 | `note.json` | The last daily note that passed the guard: its day, the hash of the facts it was written from, the model's raw answer and the request details (model, tokens, request id) |
+| `note_rejected.json` | The latest note the guard rejected, with the reasons, so you can read what the model wrote. Only on the data branch, never on the site |
 
 The first production run bootstraps the state from `data/` in the main branch.
 
@@ -110,7 +111,7 @@ A rerun on the same day costs nothing. If the facts for that day change (a corre
 | `not written: AuthenticationError`, or "Could not resolve authentication method" | The `ANTHROPIC_KEY` secret is missing, wrong or revoked | Settings → Environments → `production` → update `ANTHROPIC_KEY`. Then run the workflow by hand. |
 | `not written: RateLimitError`, `APIConnectionError`, `APITimeoutError`, `InternalServerError` | The API is busy or down (the client already retried twice) | Nothing usually; run the workflow by hand later for today's note. |
 | `not written: the model stopped with 'max_tokens'` or `'refusal'` | The answer was cut off or refused | Run it once more by hand. If it repeats, look at `note` in `runs.jsonl` and replay that day in the evals. |
-| `rejected by the guard: …` | The model broke a rule (a typed number, an untagged claim, advice) | Nothing for today: the previous note stays up. If it happens more than once in a few weeks, add the day as an eval case and change the prompt (rerun the evals before and after). |
+| `rejected by the guard: …` | The model broke a rule (a typed number, an untagged claim, advice) | Nothing for today: the previous note stays up. Read `note_rejected.json` on the data branch to see what was written. If it happens more than once in a few weeks, add the day as an eval case and change the prompt (rerun the evals before and after). |
 
 **Turning the note off:** Settings → Secrets and variables → Actions → Variables → set `DAILY_NOTE` to `off`. Runs then make no API call and remove the card's note (the card says no note has been published). Delete the variable to turn it back on. To stop spending immediately without a code change, revoke the key in the Anthropic console; runs then show the `not written` warning and keep the last note.
 

@@ -256,6 +256,63 @@ class Guard(unittest.TestCase):
         self.assertEqual(guard.check(note_ok, facts), [])
 
 
+def _one_way_day(moves):
+    """Jan 2 prices from {ticker: 1-day ratio}; unlisted stocks get `moves["rest"]`."""
+    prices = _prices()
+    for t in TICKERS:
+        prices.loc[DATES[-2], t] = 100.0
+        prices.loc[DATES[-1], t] = 100.0 * moves.get(t, moves["rest"])
+    return build_facts(prices, "2025-01-02")
+
+
+# Found on the first live run (2026-11-27): all seven rose and Microsoft's was the smallest gain.
+ALL_UP = _one_way_day({"AAPL": 1.10, "MSFT": 1.01, "rest": 1.02})    # AAPL best, MSFT worst = smallest gain
+ALL_DOWN = _one_way_day({"AAPL": 0.99, "MSFT": 0.95, "rest": 0.97})  # AAPL best = smallest loss, MSFT worst
+
+
+class Smallest(unittest.TestCase):
+    """'Smallest' is the weakest stock on a day all seven rose and the best on a day all seven fell.
+    On a mixed day no tag can show it, so it's rejected."""
+
+    def problems(self, text, claims, facts):
+        return guard.check(with_bullet(text, claims), facts)
+
+    def test_smallest_move_on_an_up_day_is_the_laggard(self):
+        self.assertEqual(self.problems("{MSFT.move_1d}, the smallest move in the group.",
+                                       [{"type": "laggard", "ids": ["MSFT"]}], ALL_UP), [])
+
+    def test_smallest_move_on_a_down_day_is_the_leader(self):
+        self.assertEqual(self.problems("{AAPL.move_1d}, the smallest move in the group.",
+                                       [{"type": "leader", "ids": ["AAPL"]}], ALL_DOWN), [])
+
+    def test_smallest_is_not_a_biggest_mover_claim(self):
+        # Before the fix this passed: "smallest" counted as a "biggest" word.
+        problems = self.problems("{AAPL.move_1d}, the smallest move in the group.",
+                                 [{"type": "biggest_mover", "ids": ["AAPL"]}], FACTS)
+        self.assertTrue(any("needs a tagged smallest claim" in p for p in problems), problems)
+
+    def test_the_wrong_end_of_a_one_way_day_is_rejected(self):
+        problems = self.problems("{MSFT.move_1d}, the smallest move in the group.",
+                                 [{"type": "laggard", "ids": ["MSFT"]}], ALL_DOWN)
+        self.assertTrue(any("only fits" in p for p in problems), problems)
+
+    def test_smallest_on_a_mixed_day_is_rejected(self):
+        # Jan 2: Microsoft is the true laggard, but it fell 5%, which is not a small move.
+        problems = self.problems("{MSFT.move_1d}, the smallest move in the group.",
+                                 [{"type": "laggard", "ids": ["MSFT"]}], FACTS)
+        self.assertTrue(any("only fits" in p for p in problems), problems)
+
+    def test_least_is_checked_too(self):
+        problems = self.problems("{TSLA.move_1d}, gaining the least.", [], ALL_UP)
+        self.assertTrue(any("needs a tagged smallest claim" in p for p in problems), problems)
+
+    def test_a_leader_tag_cannot_vouch_for_smallest_on_an_up_day(self):
+        note = with_bullet("{AAPL.move_1d}, the smallest move, while {MSFT.move_1d}.",
+                           [{"type": "laggard", "ids": ["MSFT"]}, {"type": "leader", "ids": ["AAPL"]}])
+        problems = guard.check(note, ALL_UP)
+        self.assertTrue(any("names a stock outside" in p for p in problems), problems)
+
+
 class GuardWithRealNumberCheck(unittest.TestCase):
     """Uses Zak's find_banned_numbers. Fails until numbers.py is written."""
 

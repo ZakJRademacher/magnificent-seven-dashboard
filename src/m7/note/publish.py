@@ -30,6 +30,7 @@ from .render import payload
 
 MODES = ("live", "saved", "example", "off")
 STATE_FILE = "note.json"
+REJECTED_FILE = "note_rejected.json"  # the latest note the guard rejected, for reading afterwards
 DETAIL_MAX = 300
 
 
@@ -113,6 +114,15 @@ def note_step(state_dir, prices, mode, now_iso, client=None, prices_ok=True):
     problems = check(note, facts)
     if problems:
         info = {"status": "rejected", "as_of": facts["as_of"], "problems": problems, **meta}
+        # Kept on the data branch (not the site, and not the run record, which status.json copies)
+        # so a rejection can be read afterwards.
+        try:
+            rejected = Path(state_dir) / REJECTED_FILE
+            rejected.parent.mkdir(parents=True, exist_ok=True)
+            rejected.write_text(json.dumps({"as_of": facts["as_of"], "generated": now_iso, "problems": problems,
+                                            "note": note, "meta": meta}, indent=1), encoding="utf-8")
+        except (OSError, TypeError, ValueError):
+            pass
         return _warn("rejected by the guard: " + "; ".join(problems)), publishable(saved, prices), info
 
     record = {"as_of": facts["as_of"], "facts_hash": facts["hash"], "generated": now_iso, "note": note, "meta": meta}

@@ -135,6 +135,11 @@ class NoteInThePipeline(unittest.TestCase):
         self.assertEqual((check["status"], check["blocks"]), ("warn", False))
         self.assertIn("investors", check["detail"])
         self.assertEqual(record["note"]["status"], "rejected")
+        # The rejected text is kept on the data branch for reading afterwards, never on the site.
+        rejected = json.loads((self.state / "note_rejected.json").read_text(encoding="utf-8"))
+        self.assertIn("investors", rejected["note"]["bullets"][2]["text"])
+        self.assertNotIn("note", record["note"])
+        self.assertNotIn("investors should buy", (self.site / "status.json").read_text(encoding="utf-8"))
         self.assertEqual(self.site_note()["as_of"], "2026-11-13")
 
     def test_an_api_error_never_stops_the_prices(self):
