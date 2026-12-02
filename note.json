@@ -1,40 +1,42 @@
 {
- "as_of": "2026-11-30",
- "facts_hash": "88fedc5d599f94253974bbe298dcbc03b497757ddc8f0993072d017b5159c8f6",
- "generated": "2026-12-01T10:56:59Z",
+ "as_of": "2026-12-01",
+ "facts_hash": "9ef54ee26328e290fd0f4caab5632fc8e7f5c1f77a8a2c6f4c3857b44497aaec",
+ "generated": "2026-12-02T17:29:05Z",
  "note": {
-  "headline": "{GOOGL.move_1d}, the best result in the Magnificent Seven",
+  "headline": "{NVDA.move_1d}, leading the group as {MSFT.move_1d}",
   "headline_claims": [
    {
     "type": "leader",
     "ids": [
-     "GOOGL"
+     "NVDA"
     ]
    }
   ],
   "bullets": [
    {
-    "text": "{group.move_1d}, {group.gap_to_spy_1d}.",
+    "text": "{count.up}, and {group.move_1d}, {group.gap_to_spy_1d}.",
     "claims": [
      {
       "type": "group_beat_spy",
-      "ids": []
-     }
-    ]
-   },
-   {
-    "text": "{AAPL.move_1d}, the worst result in the group, leaving it {AAPL.change_ytd}.",
-    "claims": [
-     {
-      "type": "laggard",
       "ids": [
-       "AAPL"
+       "SPY"
       ]
      }
     ]
    },
    {
-    "text": "{count.up}. {NVDA.move_1d}, leaving it {NVDA.change_5d}.",
+    "text": "{MSFT.move_1d}, the weakest result in the group, leaving it {MSFT.change_ytd}.",
+    "claims": [
+     {
+      "type": "laggard",
+      "ids": [
+       "MSFT"
+      ]
+     }
+    ]
+   },
+   {
+    "text": "{TSLA.move_1d}, leaving it {TSLA.change_5d}. {AAPL.move_1d}, leaving it {AAPL.change_ytd}.",
     "claims": []
    }
   ]
@@ -43,9 +45,9 @@
   "model": "claude-opus-5-5",
   "prompt_version": "4",
   "effort": "medium",
-  "request_id": "req_011ChatL5uqR6soxrvxtUNWF",
-  "input_tokens": 3299,
-  "output_tokens": 792,
+  "request_id": "req_011ChdJ3DSbWqrPGS4s5oZdo",
+  "input_tokens": 3301,
+  "output_tokens": 809,
   "stop_reason": "end_turn"
  }
 }
