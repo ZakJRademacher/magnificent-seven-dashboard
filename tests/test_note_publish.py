@@ -174,7 +174,7 @@ class NoteInThePipeline(unittest.TestCase):
         self.assertFalse((self.state / "note.json").exists())
 
     def test_a_corrupt_saved_note_never_stops_the_prices(self):
-        # Found in review: a malformed saved note used to raise during its re-check.
+        # Found in the Codex review: a malformed saved note used to raise during its re-check.
         self.state.mkdir(parents=True, exist_ok=True)
         (self.state / "note.json").write_text(json.dumps(
             {"as_of": "2026-11-16", "facts_hash": "x", "note": {"headline": "{group.move_1d}",
