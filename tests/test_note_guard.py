@@ -171,7 +171,7 @@ class Guard(unittest.TestCase):
         note["bullets"].pop()
         self.assertEqual(guard.check(note, FACTS), ["note: needs exactly 3 bullets"])
 
-    # Found in the Codex review of the branch.
+    # Found in the review of the branch.
     def test_a_claim_must_be_about_a_stock_the_sentence_names(self):
         self.assertRejected(with_bullet("{MSFT.move_1d}, the best result in the group.",
                                         [{"type": "leader", "ids": ["AAPL"]}]), "names a stock the text doesn't")
@@ -217,7 +217,7 @@ class Guard(unittest.TestCase):
         self.assertEqual(guard.check(note, FACTS), ["headline: malformed claims"])
         self.assertEqual(guard.check(with_bullet("{AAPL.move_1d}.", ["leader"]), FACTS), ["bullet 1: malformed"])
 
-    # Found in the second Codex review.
+    # Found in the second review.
     def test_a_true_tag_cannot_vouch_for_a_claim_about_another_named_stock(self):
         self.assertRejected(with_bullet("Microsoft led the group, while {AAPL.move_1d}.",
                                         [{"type": "leader", "ids": ["AAPL"]}]), "names a stock outside")
