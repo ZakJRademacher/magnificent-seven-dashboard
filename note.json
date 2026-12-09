@@ -1,48 +1,40 @@
 {
- "as_of": "2026-12-07",
- "facts_hash": "df0b10e754dc0e5c062dd3fb06d5a7dc37131a06b9e55c4220697a11a5ec279d",
- "generated": "2026-12-08T07:44:42Z",
+ "as_of": "2026-12-08",
+ "facts_hash": "a050945cc884fe3cc3732735d1335ed14ff401e56b8bd0717e8360fa0c0c70d5",
+ "generated": "2026-12-09T06:48:19Z",
  "note": {
-  "headline": "{TSLA.move_1d}, the weakest result in the group",
+  "headline": "{MSFT.move_1d}, leading the Magnificent Seven",
   "headline_claims": [
    {
-    "type": "laggard",
+    "type": "leader",
     "ids": [
-     "TSLA"
+     "MSFT"
     ]
    }
   ],
   "bullets": [
    {
-    "text": "{group.move_1d}, {group.gap_to_spy_1d}.",
+    "text": "{group.move_1d}, {group.gap_to_spy_1d}. {count.up}, while {count.down}.",
     "claims": [
      {
-      "type": "group_trailed_spy",
+      "type": "group_beat_spy",
+      "ids": []
+     }
+    ]
+   },
+   {
+    "text": "{GOOGL.move_1d}, the weakest result in the group, leaving it {GOOGL.change_ytd}.",
+    "claims": [
+     {
+      "type": "laggard",
       "ids": [
-       "AAPL",
-       "MSFT",
-       "GOOGL",
-       "AMZN",
-       "NVDA",
-       "META",
-       "TSLA"
+       "GOOGL"
       ]
      }
     ]
    },
    {
-    "text": "{count.up}. {META.move_1d}, the best result in the group, while {AAPL.move_1d}, leaving it {AAPL.change_ytd}.",
-    "claims": [
-     {
-      "type": "leader",
-      "ids": [
-       "META"
-      ]
-     }
-    ]
-   },
-   {
-    "text": "{NVDA.move_1d}, leaving it {NVDA.change_5d}.",
+    "text": "{NVDA.move_1d}, leaving it {NVDA.change_5d}. {TSLA.move_1d}, leaving it {TSLA.change_5d}.",
     "claims": []
    }
   ]
@@ -51,9 +43,9 @@
   "model": "claude-opus-5-5",
   "prompt_version": "4",
   "effort": "medium",
-  "request_id": "req_011ChotL5aHSrCAH5JYmj5JY",
-  "input_tokens": 3292,
-  "output_tokens": 1054,
+  "request_id": "req_011ChqhqZcJ1csvqYLF8zy2b",
+  "input_tokens": 3302,
+  "output_tokens": 825,
   "stop_reason": "end_turn"
  }
 }
