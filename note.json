@@ -1,51 +1,67 @@
 {
- "as_of": "2026-12-09",
- "facts_hash": "fcf881273c127aee0669c3f510f580804bc57ec8299fc33fd5e5acfaf0805d9a",
- "generated": "2026-12-10T10:27:44Z",
+ "as_of": "2026-12-10",
+ "facts_hash": "2f02f8910cd9c480709647134311d2cde2f564f7f517eb8bda5b33e3ee953fe3",
+ "generated": "2026-12-11T11:36:04Z",
  "note": {
-  "headline": "{NVDA.move_1d} as {count.down}",
-  "headline_claims": [],
+  "headline": "{NVDA.move_1d}, the weakest result as {count.down}",
+  "headline_claims": [
+   {
+    "type": "laggard",
+    "ids": [
+     "NVDA"
+    ]
+   },
+   {
+    "type": "all_down",
+    "ids": [
+     "AAPL",
+     "MSFT",
+     "GOOGL",
+     "AMZN",
+     "NVDA",
+     "META",
+     "TSLA"
+    ]
+   }
+  ],
   "bullets": [
    {
-    "text": "{NVDA.move_1d}, the best result in the group and the only stock in it to rise, though it remains {NVDA.change_ytd}.",
+    "text": "{NVDA.move_1d}, the biggest move in the group, leaving it {NVDA.change_ytd}.",
+    "claims": [
+     {
+      "type": "biggest_mover",
+      "ids": [
+       "NVDA"
+      ]
+     }
+    ]
+   },
+   {
+    "text": "{META.move_1d} and {TSLA.move_1d}, tied for the best result in the group.",
     "claims": [
      {
       "type": "leader",
       "ids": [
-       "NVDA"
-      ]
-     },
-     {
-      "type": "only_up",
-      "ids": [
-       "NVDA"
-      ]
-     }
-    ]
-   },
-   {
-    "text": "{TSLA.move_1d}, the weakest result and the biggest move in the group, leaving it {TSLA.change_5d}.",
-    "claims": [
-     {
-      "type": "laggard",
-      "ids": [
-       "TSLA"
-      ]
-     },
-     {
-      "type": "biggest_mover",
-      "ids": [
+       "META",
        "TSLA"
       ]
      }
     ]
    },
    {
-    "text": "Overall, {group.move_1d}, which put the group {group.gap_to_spy_1d}. {MSFT.move_1d}, leaving it {MSFT.change_ytd}.",
+    "text": "Overall, {group.move_1d}, {group.gap_to_spy_1d}.",
     "claims": [
      {
-      "type": "group_trailed_spy",
-      "ids": []
+      "type": "group_beat_spy",
+      "ids": [
+       "AAPL",
+       "MSFT",
+       "GOOGL",
+       "AMZN",
+       "NVDA",
+       "META",
+       "TSLA"
+      ]
      }
     ]
    }
@@ -55,9 +71,9 @@
   "model": "claude-opus-5-5",
   "prompt_version": "4",
   "effort": "medium",
-  "request_id": "req_011ChstNynNj3EgMWkCs3jzN",
-  "input_tokens": 3299,
-  "output_tokens": 1119,
+  "request_id": "req_011ChusQ7kH5HQJWbES1Phvt",
+  "input_tokens": 3237,
+  "output_tokens": 974,
   "stop_reason": "end_turn"
  }
 }
