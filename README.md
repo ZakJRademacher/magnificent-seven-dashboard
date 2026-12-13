@@ -6,7 +6,9 @@
 
 **Live dashboard: <https://zakjrademacher.github.io/magnificent-seven-dashboard/>** · [Pipeline status](https://zakjrademacher.github.io/magnificent-seven-dashboard/status.html)
 
-A risk and return dashboard for the seven largest US tech stocks (Apple, Microsoft, Alphabet, Amazon, Nvidia, Meta, Tesla), compared with the S&P 500. The live page refreshes itself every trading day.
+A risk and return dashboard for the seven largest US tech stocks (Apple, Microsoft, Alphabet, Amazon, Nvidia, Meta, Tesla), compared with the S&P 500.
+
+**This project is finished.** The page refreshed itself every trading day until December 2026, when the daily job was retired. The live page, the status page and the code stay up as they were; the sections below describe how the pipeline worked while it ran.
 
 ## What it answers
 

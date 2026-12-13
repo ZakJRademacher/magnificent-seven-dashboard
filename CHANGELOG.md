@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The project is finished and the daily job is retired. The page now says so, in place of the warning that the daily update may have stopped.
 - Daily note guard: "smallest" was checked as a biggest-mover word, so the first live note (2026-11-27: Microsoft, the smallest move on a day all seven rose) was wrongly rejected, and a false "smallest" sentence could have passed. "Smallest", "least", "slimmest" and "narrowest" now need the laggard tag on a day all seven rose or the leader tag on a day all seven fell, and are rejected on mixed days.
 - A rejected note is saved as `note_rejected.json` on the data branch, so the reason can be read afterwards.
 

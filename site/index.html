@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Magnificent Seven Dashboard</title>
-<meta name="description" content="Risk and return for Apple, Microsoft, Alphabet, Amazon, Nvidia, Meta and Tesla against the S&P 500, refreshed every trading day.">
+<meta name="description" content="Risk and return for Apple, Microsoft, Alphabet, Amazon, Nvidia, Meta and Tesla against the S&P 500, from November 2021 to December 2026.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Magnificent Seven Dashboard">
-<meta property="og:description" content="Risk and return for Apple, Microsoft, Alphabet, Amazon, Nvidia, Meta and Tesla against the S&amp;P 500, refreshed every trading day.">
+<meta property="og:description" content="Risk and return for Apple, Microsoft, Alphabet, Amazon, Nvidia, Meta and Tesla against the S&amp;P 500, from November 2021 to December 2026.">
 <meta property="og:url" content="https://zakjrademacher.github.io/magnificent-seven-dashboard/">
 <meta property="og:image" content="https://zakjrademacher.github.io/magnificent-seven-dashboard/social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Magnificent Seven Dashboard">
-<meta name="twitter:description" content="Risk and return for Apple, Microsoft, Alphabet, Amazon, Nvidia, Meta and Tesla against the S&amp;P 500, refreshed every trading day.">
+<meta name="twitter:description" content="Risk and return for Apple, Microsoft, Alphabet, Amazon, Nvidia, Meta and Tesla against the S&amp;P 500, from November 2021 to December 2026.">
 <meta name="twitter:image" content="https://zakjrademacher.github.io/magnificent-seven-dashboard/social-preview.png">
 <style>
   :root {
@@ -98,7 +98,7 @@
   footer { margin-top: 28px; color: var(--text-3); font-size: 13px; display: grid; gap: 6px; }
   footer a { color: var(--text-2); }
   .error { margin: 40px 0; padding: 16px; border: 1px solid var(--loss); border-radius: 8px; color: var(--text-2); }
-  .stale { margin: 16px 0 0; padding: 10px 14px; border: 1px solid var(--accent); border-radius: 8px; color: var(--text-2); }
+  .final { margin: 16px 0 0; padding: 10px 14px; border: 1px solid var(--accent); border-radius: 8px; color: var(--text-2); }
 
   .daily { margin-bottom: 22px; }
   .daily .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
@@ -204,7 +204,6 @@
 
 // ---------------------------------------------------------------- settings
 // The metrics themselves live in metrics.js (window.M7), shared with the Python tests.
-const STALE_DAYS = 5;             // days since the latest trading day; a weekend plus a holiday is at most 4
 const PORT = M7.PORT, BENCH = "SPY";
 const COLORS = {
   AAPL: "#3987e5", MSFT: "#d95926", GOOGL: "#199e70", AMZN: "#c98500",
@@ -649,17 +648,10 @@ async function main() {
     return;
   }
   TICKERS = DATA.tickers;
-  // Age of the data itself, not of the last refresh: a refresh that keeps re-publishing old prices is still stale.
   const latest = DATA.dates[DATA.dates.length - 1];
-  const ageDays = (Date.now() - new Date(latest + "T21:00:00Z")) / 864e5;
-  if (ageDays > STALE_DAYS) {
-    const box = document.createElement("div"); box.className = "stale"; box.setAttribute("role", "status");
-    box.textContent = `The latest prices here are from ${fmtDate(latest)}, ${Math.floor(ageDays)} days ago, so the daily update may have stopped. ` +
-      "Everything below is still correct for the dates shown. ";
-    const link = document.createElement("a"); link.href = "status.html"; link.textContent = "Pipeline status";
-    box.appendChild(link);
-    document.querySelector("header").after(box);
-  }
+  const box = document.createElement("div"); box.className = "final"; box.setAttribute("role", "note");
+  box.textContent = `This project is finished and no longer updates. Prices and the daily note stop at ${fmtDate(latest)}.`;
+  document.querySelector("header").after(box);
   document.getElementById("asof").textContent = "As of " + fmtDate(DATA.dates[DATA.dates.length - 1], { day: "2-digit", month: "short", year: "numeric" });
   const range = document.getElementById("range");
   for (const [lab, years] of RANGES) {
